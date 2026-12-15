@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XO Barbing Studio | Admin Dashboard Preview</title>
+<style>
+:root{--bg:#0d0d0e;--panel:#171719;--panel2:#202023;--gold:#d6b46a;--gold2:#f0d99e;--text:#f6f3ec;--muted:#a6a19a;--line:#303034;--green:#83c99a;--red:#e58c83;--blue:#8db7e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.layout{display:flex;min-height:100vh}.sidebar{width:245px;background:#111112;border-right:1px solid var(--line);padding:27px 18px;display:flex;flex-direction:column}
+.brand{padding:3px 12px 30px;border-bottom:1px solid var(--line)}.brandmark{font-family:Georgia,serif;font-size:35px;letter-spacing:4px;color:var(--gold2)}.brand small{display:block;color:var(--muted);letter-spacing:3px;font-size:9px;margin-top:5px}.navlabel{font-size:10px;color:#77736d;letter-spacing:2px;margin:27px 12px 10px}.nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#b9b5ae;padding:12px;border-radius:9px;margin:4px 0;font-size:13px}.nav a.active{background:#2b261b;color:var(--gold2);border:1px solid #51432a}.ico{width:19px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;padding:15px 12px;color:var(--muted);font-size:11px;line-height:1.6;border-top:1px solid var(--line)}
+.main{flex:1;min-width:0;padding:30px 34px 45px;max-width:1500px;margin:0 auto;width:100%}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2.5px;text-transform:uppercase}.title{font-family:Georgia,serif;font-size:30px;font-weight:400;margin:7px 0}.sub{color:var(--muted);font-size:13px}.profile{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);padding:8px 12px;border-radius:30px;font-size:12px}.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#e8d29a,#8b6a35);display:grid;place-items:center;color:#211a0e;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #3a493d;background:#17231a;color:var(--green);border-radius:30px;padding:7px 11px;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:24px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px;min-width:0;overflow:hidden}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{color:var(--gold);font-size:18px}.stat-num{font-family:Georgia,serif;font-size:32px;margin:14px 0 4px}.stat-note{font-size:11px;color:var(--muted)}.gold{color:var(--gold2)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:22px;align-items:start}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.section-head h2{font-family:Georgia,serif;font-size:21px;font-weight:400;margin:0;min-width:0;overflow-wrap:anywhere}.tiny{color:var(--muted);font-size:11px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}th{text-align:left;color:#89847c;font-size:10px;letter-spacing:1.3px;font-weight:500;padding:12px 9px;border-bottom:1px solid var(--line)}td{padding:15px 9px;border-bottom:1px solid #29292c;font-size:12px}tr:last-child td{border-bottom:0}.customer{font-weight:600}.phone{color:var(--muted);font-size:10px;margin-top:4px}.status{font-size:10px;padding:6px 9px;border-radius:30px;display:inline-block}.pending{color:#e8c77c;background:#3a301d}.accepted{color:var(--green);background:#1d3325}.declined{color:var(--red);background:#392321}.actions{display:flex;gap:6px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:7px 9px;border-radius:6px;font-size:10px;cursor:pointer}.btn.accept{border-color:#47684f;color:var(--green)}.btn.decline{border-color:#68413e;color:var(--red)}.side-stack{display:grid;gap:17px;align-content:start;min-width:0}.status-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.status-row:last-child{border:0}.service{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.service:last-child{border:0}.service span:last-child{color:var(--gold2)}.hours{color:var(--muted);font-size:11px;line-height:1.8}.notice{margin-top:20px;border:1px solid #51432a;background:#211d15;color:#d8c9a7;border-radius:10px;padding:13px 15px;font-size:11px;line-height:1.6}.footer{color:#716d66;font-size:10px;text-align:center;margin-top:28px}
+
+.button-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.status-choice{padding:9px 7px;color:#c9c3b8;text-align:center}
+.status-choice.selected{border-color:#b99a58;background:#302818;color:#f0d99e}
+\n@media(max-width:1100px){.grid{grid-template-columns:1fr}}\n@media(max-width:900px){.sidebar{width:200px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.layout{display:block}.sidebar{width:auto;padding:15px 14px}.brand{padding-bottom:12px}.brandmark{font-size:27px}.navlabel,.sidebar-bottom{display:none}.nav{display:flex;overflow:auto;gap:5px;margin-top:12px}.nav a{white-space:nowrap;padding:9px;font-size:11px}.main{padding:22px 15px}.topbar{align-items:flex-start}.title{font-size:25px}.profile{font-size:0}.stats{gap:9px}.card{padding:14px}.stat-num{font-size:27px}.grid{display:block}.side-stack{margin-top:16px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">XO</div><small>BARBING STUDIO</small></div>
+  <div class="navlabel">WORKSPACE</div>
+  <nav class="nav">
+    <a class="active" href="#overview"><span class="ico">▦</span> Overview</a>
+    <a href="#bookings"><span class="ico">▤</span> Bookings</a>
+    <a href="#services"><span class="ico">✦</span> Services</a>
+    <a href="#business"><span class="ico">◉</span> Business status</a>
+  </nav>
+  <div class="sidebar-bottom">XO BARBING STUDIO<br>Biu Road, beside Christ Embassy<br>Daily · 8:00 AM – 9:00 PM</div>
+</aside>
+<main class="main" id="overview">
+  <header class="topbar">
+    <div><div class="eyebrow">Studio management</div><h1 class="title">Good day, Admin.</h1><div class="sub">Here’s what’s happening at your studio.</div></div>
+    <div class="profile"><div class="avatar">XO</div><span>Admin preview</span></div>
+  </header>
+  <div style="display:flex;justify-content:flex-end;margin:-12px 0 16px"><span class="pill"><span class="dot"></span> Studio available</span></div>
+  <section class="stats">
+    <div class="card"><div class="stat-top"><span>Total bookings</span><span class="stat-icon">▤</span></div><div class="stat-num">24</div><div class="stat-note">Sample dashboard figure</div></div>
+    <div class="card"><div class="stat-top"><span>Pending requests</span><span class="stat-icon">◷</span></div><div class="stat-num">5</div><div class="stat-note">Need your attention</div></div>
+    <div class="card"><div class="stat-top"><span>Accepted</span><span class="stat-icon">✓</span></div><div class="stat-num">16</div><div class="stat-note">Confirmed appointments</div></div>
+    <div class="card"><div class="stat-top"><span>Declined</span><span class="stat-icon">×</span></div><div class="stat-num">3</div><div class="stat-note">Sample dashboard figure</div></div>
+  </section>
+  <div class="grid">
+    <section class="card" id="bookings">
+      <div class="section-head"><h2>Recent bookings</h2><span class="tiny">Demo entries</span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>CUSTOMER</th><th>SERVICE</th><th>APPOINTMENT</th><th>STATUS</th><th>ACTION PREVIEW</th></tr></thead>
+        <tbody>
+          <tr><td><div class="customer">Alex Morgan</div><div class="phone">080X XXX XXXX</div></td><td>Adult Barbering</td><td>Today<br><span class="tiny">10:00 AM</span></td><td><span class="status pending">Pending</span></td><td><div class="actions"><button class="btn accept" onclick="demo(this,'Accepted')">Accept</button><button class="btn decline" onclick="demo(this,'Declined')">Decline</button></div></td></tr>
+          <tr><td><div class="customer">Jordan Lee</div><div class="phone">080X XXX XXXX</div></td><td>Child Barbering</td><td>Today<br><span class="tiny">12:30 PM</span></td><td><span class="status accepted">Accepted</span></td><td><span class="tiny">Confirmed</span></td></tr>
+          <tr><td><div class="customer">Taylor James</div><div class="phone">080X XXX XXXX</div></td><td>Dread Maintenance</td><td>Tomorrow<br><span class="tiny">2:00 PM</span></td><td><span class="status pending">Pending</span></td><td><div class="actions"><button class="btn accept" onclick="demo(this,'Accepted')">Accept</button><button class="btn decline" onclick="demo(this,'Declined')">Decline</button></div></td></tr>
+          <tr><td><div class="customer">Sam Rivers</div><div class="phone">080X XXX XXXX</div></td><td>Dreadlock</td><td>Tomorrow<br><span class="tiny">4:00 PM</span></td><td><span class="status accepted">Accepted</span></td><td><span class="tiny">Confirmed</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <div class="side-stack"><!-- Right-side dashboard controls -->
+      <section class="card" id="business"><div class="section-head"><h2>Business status</h2><span class="tiny">RIGHT-SIDE CONTROLS</span></div>
+        <div class="status-row"><span>Studio availability</span><strong id="studioStatus" class="gold">Available</strong></div>
+        <div class="button-grid">
+          <button class="btn status-choice selected" onclick="setStudio('Available',this)">Available</button>
+          <button class="btn status-choice" onclick="setStudio('Busy',this)">Busy</button>
+          <button class="btn status-choice" onclick="setStudio('Not available',this)">Not available</button>
+          <button class="btn status-choice" onclick="setStudio('Closed',this)">Closed</button>
+        </div>
+        <div class="status-row" style="margin-top:14px"><span>Online bookings</span><strong id="bookingStatus" class="gold">Open</strong></div>
+        <div class="button-grid">
+          <button class="btn status-choice selected" onclick="setBookings(true,this)">Open bookings</button>
+          <button class="btn status-choice" onclick="setBookings(false,this)">Pause bookings</button>
+        </div>
+        <div class="status-row"><span>Opening hours</span><span>8 AM – 9 PM</span></div>
+        <div class="hours">Monday to Sunday<br>Biu Road, beside Christ Embassy</div>
+      </section>
+      <section class="card" id="services"><div class="section-head"><h2>Services</h2><span class="tiny">Management preview</span></div>
+        <div class="service"><span>Child Barbering</span><span>Active</span></div>
+        <div class="service"><span>Adult Barbering</span><span>Active</span></div>
+        <div class="service"><span>Dreadlock</span><span>Active</span></div>
+        <div class="service"><span>Dread Maintenance</span><span>Active</span></div>
+      </section>
+    </div>
+  </div>
+  <div class="notice"><strong>Preview only:</strong> These names, numbers and booking totals are sample information. The buttons demonstrate the look of the dashboard only; they do not change real bookings. Your live dashboard will show actual customer bookings after secure Supabase setup.</div>
+  <div class="footer">XO BARBING STUDIO · PRIVATE ADMIN AREA · DESIGN PREVIEW</div>
+</main>
+</div>
+<script>
+function demo(button, value){
+  const row=button.closest('tr');
+  const cell=row.querySelector('.status');
+  cell.textContent=value;
+  cell.className='status '+(value==='Accepted'?'accepted':'declined');
+  row.querySelector('.actions').innerHTML='<span class="tiny">Demo: '+value+'</span>';
+}
+function setStudio(value, button){
+  document.getElementById('studioStatus').textContent=value;
+  document.querySelectorAll('#business .status-choice').forEach(b=>b.classList.remove('selected'));
+  button.classList.add('selected');
+}
+function setBookings(isOpen, button){
+  document.getElementById('bookingStatus').textContent=isOpen?'Open':'Paused';
+  const buttons=document.querySelectorAll('#business .status-choice');
+  buttons[4].classList.toggle('selected',isOpen);
+  buttons[5].classList.toggle('selected',!isOpen);
+}
+</script>
+</body>
+</html>
